@@ -8,7 +8,7 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
-        /* 🌌 1. 이미지 참고 반영: 깊이감 있는 우주 밤하늘 그라데이션 배경 톤 */
+        /* 🌌 깊이감 있는 우주 밤하늘 다크 블루 배경 */
         body {
             background: radial-gradient(circle at 50% 30%, #0c1a30 0%, #030816 80%);
             color: #ffffff; 
@@ -42,10 +42,10 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
         
-        /* 1~3순위 골드, 실버, 브론즈 네온 오라 효과 */
-        .top-1 { border: 1px solid rgba(245, 158, 11, 0.5); box-shadow: 0 0 20px rgba(245, 158, 11, 0.15), inset 0 0 15px rgba(245, 158, 11, 0.05); }
-        .top-2 { border: 1px solid rgba(203, 213, 225, 0.5); box-shadow: 0 0 20px rgba(203, 213, 225, 0.15), inset 0 0 15px rgba(203, 213, 225, 0.05); }
-        .top-3 { border: 1px solid rgba(180, 83, 9, 0.5); box-shadow: 0 0 20px rgba(180, 83, 9, 0.15), inset 0 0 15px rgba(180, 83, 9, 0.05); }
+        /* 1~3순위 라이팅 서포트 오라 */
+        .top-1 { border: 1px solid rgba(245, 158, 11, 0.5); box-shadow: 0 0 20px rgba(245, 158, 11, 0.15); }
+        .top-2 { border: 1px solid rgba(203, 213, 225, 0.5); box-shadow: 0 0 20px rgba(203, 213, 225, 0.15); }
+        .top-3 { border: 1px solid rgba(180, 83, 9, 0.5); box-shadow: 0 0 20px rgba(180, 83, 9, 0.15); }
         
         .rank-num { font-family: 'Urbanist', sans-serif; font-size: clamp(26px, 4.5vw, 36px); font-weight: 700; min-width: 50px; text-align: center; color: #475569; }
         .top-1 .rank-num { color: #f59e0b; } .top-2 .rank-num { color: #cbd5e1; } .top-3 .rank-num { color: #b45309; }
@@ -55,8 +55,8 @@
         .bar-container { width: 100%; height: 20px; background-color: rgba(255, 255, 255, 0.03); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
         .bar-fill { height: 100%; border-radius: 10px; width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); background: linear-gradient(90deg, #0284c7, #38bdf8); }
         
-        /* 오른쪽 인터랙션 존 */
-        .vote-zone { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+        /* 우측 인터랙션 핸들러 존 */
+        .vote-zone { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 25px; }
         .vote-count-box { text-align: right; min-width: 90px; }
         .vote-count { font-family: 'Urbanist', sans-serif; font-size: clamp(22px, 3.2vw, 28px); font-weight: 700; color: #38bdf8; }
         .vote-label { font-family: 'Urbanist', sans-serif; font-size: 11px; color: #64748b; margin-top: 2px; letter-spacing: 0.5px; }
@@ -65,51 +65,51 @@
         .heart-btn { font-size: 32px; color: #334155; cursor: pointer; transition: all 0.2s ease; background: none; border: none; outline: none; padding: 5px; }
         .heart-btn:hover { color: #ef4444; transform: scale(1.2); }
 
-        /* ✈️ 2. 순위 카드 내부 전용 캐릭터 미니 비행장 (1~3순위 옆 표출용) */
+        /* ✈️ 1~3순위 카드 내부 우측 전광판 미니 비행장 */
         .mini-animation-stage {
-            width: 140px;
-            height: 65px;
-            background: rgba(3, 8, 22, 0.6);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            width: 150px;
+            height: 70px;
+            background: rgba(3, 8, 22, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
             border-radius: 12px;
             position: relative;
             overflow: hidden;
-            display: none; /* 스크립트로 1~3위만 block 활성화 */
+            display: none; /* 스크립트 기반으로 1~3순위 카드 옆에만 활성화 */
         }
         
-        /* 미니 캐릭터 해상도 및 기본 크롭 물리값 */
+        /* 깨짐 없는 단일 크롭 캐릭터 렌더러 */
         .mini-crew {
-            width: 50px;
-            height: 52px;
+            width: 55px;
+            height: 55px;
             position: absolute;
-            bottom: 4px;
-            background-image: url('https://images.squarespace-cdn.com/content/v1/6606a2007f59d5718dfbeec3/e4e7e6fc-5828-48b4-be71-cf70e0beae7a/image_d801aa.png');
-            background-size: 105px auto;
+            bottom: 5px;
+            /* 🔗 깨짐 없는 카카오 오픈 CDN 주소로 완벽 고정패치 */
+            background-image: url('https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FbcoFWh%2FbtsLIuC6yRz%2F7vKrkfBkv7G7C3N8wIKUwk%2Fimg.png');
+            background-size: 115px auto;
             background-repeat: no-repeat;
-            transition: all 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .mini-ke { left: 6px; background-position: -2px -1px; animation: miniFloat 2.5s ease-in-out infinite; }
-        .mini-oz { right: 6px; background-position: -53px -1px; animation: miniFloat 2.8s ease-in-out infinite alternate; }
+        
+        /* 1단계 (5표 이하) : 양쪽 끝 배치 상태 (각자 혼자 비행하는 모습) */
+        .mini-ke { left: 4px; background-position: -2px -1px; animation: miniFloat 2.5s ease-in-out infinite; }
+        .mini-oz { right: 4px; background-position: -58px -1px; animation: miniFloat 2.8s ease-in-out infinite alternate; }
 
         @keyframes miniFloat {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-5px); }
         }
 
-        /* 📈 2. [득표수 연동 구간 규칙] 순위 카드 내부 캐릭터 위치 변경 로직 */
-        /* 1단계 (5표 이하) : 기본 양끝 배치 상태 */
-        
-        /* 2단계 (6~10표) : 서로 중앙으로 다가와 마주 봄 */
-        .stage-2 .mini-ke { left: 24px; }
-        .stage-2 .mini-oz { right: 24px; transform: scaleX(-1); }
+        /* 2단계 (6~10표) : 서로 마주 보거나 손을 흔드는 모습 */
+        .stage-2 .mini-ke { left: 25px; }
+        .stage-2 .mini-oz { right: 25px; transform: scaleX(-1); }
 
-        /* 3단계 (11표 이상) : 정중앙에서 결합하여 어깨동무 동반 비행 연출 */
-        .stage-3 .mini-ke { left: 42px; animation: miniHighFive 0.8s ease-in-out infinite alternate; }
-        .stage-3 .mini-oz { right: 42px; transform: scaleX(-1); animation: miniHighFive 0.8s ease-in-out infinite alternate-reverse; }
+        /* 3단계 (11표 이상) : 함께 하이파이브를 하거나 어깨동무를 하며 비행하는 모습 */
+        .stage-3 .mini-ke { left: 45px; animation: miniHighFive 0.8s ease-in-out infinite alternate; }
+        .stage-3 .mini-oz { right: 45px; transform: scaleX(-1); animation: miniHighFive 0.8s ease-in-out infinite alternate-reverse; }
 
         @keyframes miniHighFive {
             0% { transform: translateY(0) rotate(1deg); }
-            100% { transform: translateY(-6px) rotate(3deg); }
+            100% { transform: translateY(-7px) rotate(4deg); }
         }
 
         /* 🔒 사번 인증 모달 팝업 */
@@ -146,10 +146,8 @@
     <div class="main-header">PMI COMBINED LEADERBOARD</div>
     <div class="main-subtitle">실시간 양사 통합 무인 랭킹 전광판 (A~F)</div>
 
-    <!-- 🏆 순수 출품작 리더보드 -->
     <div class="leaderboard-container" id="leaderboard"></div>
 
-    <!-- 🔒 소속/사번 입력 팝업창 -->
     <div class="modal-overlay" id="authModal">
         <div class="modal-content">
             <button class="close-modal-btn" onclick="closeModal()">&times;</button>
@@ -174,7 +172,6 @@
     </div>
 
     <script>
-        // 브라우저 내부 LocalStorage 연동 기법으로 딜레이 없는 100% 즉시 누적 처리
         let serverData = JSON.parse(localStorage.getItem('pmi_votes')) || [
             { name: "출품작 A", votes: 0 }, { name: "출품작 B", votes: 0 },
             { name: "출품작 C", votes: 0 }, { name: "출품작 D", votes: 0 },
@@ -184,7 +181,6 @@
         let targetItemName = null;
 
         function updateLeaderboard() {
-            // 득표수 기준 자동 내림차순 리정렬
             serverData.sort((a, b) => b.votes - a.votes);
             const totalVotes = serverData.reduce((sum, item) => sum + item.votes, 0);
 
@@ -197,21 +193,20 @@
                 
                 let rankClass = rank === 1 ? "top-1" : rank === 2 ? "top-2" : rank === 3 ? "top-3" : "";
 
-                // 🎯 2. [기획 핵심 핵심]: 1~3순위 카드 내부 전용 진화형 애니메이션 비행장 분기 트리거
+                // 🎯 [핵심 인터랙션]: 1~3순위 카드 내부 우측에 비행장 애니메이션 분기 주입
                 let animationStageHtml = "";
                 let animationStateClass = "";
 
                 if (rank <= 3) {
-                    // 요청하신 정확한 수치 기반 3단계 허들 조건문 구현
+                    // 기획하신 정확한 득표 구간 규칙 매핑
                     if (item.votes >= 11) {
-                        animationStateClass = "stage-3"; // 11표 이상은 3단계 (동반 어깨동무)
+                        animationStateClass = "stage-3"; // 11표 이상 : 최종 3단계 (어깨동무 비행)
                     } else if (item.votes >= 6) {
-                        animationStateClass = "stage-2"; // 6~10표는 2단계 (마주 봄)
+                        animationStateClass = "stage-2"; // 6~10표 : 2단계 (마주 봄)
                     } else {
-                        animationStateClass = "stage-1"; // 5표 이하는 1단계 (각자 비행)
+                        animationStateClass = "stage-1"; // 5표 이하 : 1단계 (각자 비행)
                     }
 
-                    // 순위 카드 우측 내부에 삽입할 비행장 HTML 구조물 빌딩
                     animationStageHtml = `
                         <div class="mini-animation-stage ${animationStateClass}" style="display: block;">
                             <div class="mini-crew mini-ke"></div>
@@ -225,57 +220,4 @@
                 card.innerHTML = `
                     <div class="rank-num">${rank}</div>
                     <div class="info-zone">
-                        <div class="team-name">${item.name}</div>
-                        <div class="bar-container"><div class="bar-fill" style="width: ${percentage}%;"></div></div>
-                    </div>
-                    <div class="vote-zone">
-                        <!-- ✈️ 1~3순위 전용 미니 애니메이션 무대가 하트 왼쪽에 완벽 표출 -->
-                        ${animationStageHtml}
-                        <div class="vote-count-box">
-                            <div class="vote-count">${item.votes.toLocaleString()}</div>
-                            <div class="vote-label">VOTES (${percentage}%)</div>
-                        </div>
-                        <button class="heart-btn" onclick="clickHeart('${item.name}')">❤️</button>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-            
-            localStorage.setItem('pmi_votes', JSON.stringify(serverData));
-        }
-
-        function clickHeart(itemName) {
-            targetItemName = itemName;
-            document.getElementById("modalTitle").innerText = `[${itemName}] 투표 인증`;
-            document.getElementById("authModal").classList.add("active");
-            document.getElementById("errorMsg").style.display = "none";
-            document.getElementById("empIdInput").value = "";
-        }
-
-        function closeModal() { document.getElementById("authModal").classList.remove("active"); }
-
-        function processVote() {
-            const company = document.getElementById("companySelect").value;
-            const empId = document.getElementById("empIdInput").value.trim();
-            const errorElement = document.getElementById("errorMsg");
-
-            const empIdRegex = /^[0-9]{6,10}$/;
-            if (!empIdRegex.test(empId)) {
-                errorElement.innerText = "유효한 사번 형식이 아닙니다. (6~10자리 숫자 입력)";
-                errorElement.style.display = "block";
-                return;
-            }
-
-            const targetItem = serverData.find(item => item.name === targetItemName);
-            if (targetItem) {
-                targetItem.votes++;
-                updateLeaderboard();
-                closeModal();
-                alert(`인증 성공! [${targetItemName}]의 득표수와 순위별 캐릭터 비행 상태가 실시간 반영되었습니다.`);
-            }
-        }
-
-        updateLeaderboard();
-    </script>
-</body>
-</html>
+                        <div class="team-
