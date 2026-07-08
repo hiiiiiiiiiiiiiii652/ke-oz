@@ -7,58 +7,37 @@
     <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* 🌌 1. 이미지 참고 반영: 완벽한 우주 밤하늘 깊은 다크 블루 배경 톤 */
         body {
-            background-color: #030816; color: #ffffff; font-family: 'Noto Sans KR', sans-serif;
-            padding: 30px 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow-x: hidden;
+            background-color: #030816; 
+            color: #ffffff; 
+            font-family: 'Noto Sans KR', sans-serif;
+            padding: 30px 20px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh; 
+            overflow-x: hidden;
         }
 
-        /* ✈️ 3단계 승무원 진화 애니메이션 스테이지 */
-        .animation-stage {
-            width: 100%; max-width: 1000px; height: 240px;
-            background: linear-gradient(to bottom, #0b1528 0%, #030816 100%);
-            border: 1px solid #1e293b; border-radius: 16px; position: relative; overflow: hidden; margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .sky-bg {
-            position: absolute; width: 200%; height: 100%;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240"><path d="M100,190 Q150,150 200,190 T300,190 T400,190 Q450,160 500,190 T600,190" fill="none" stroke="rgba(56,189,248,0.06)" stroke-width="4"/></svg>');
-            animation: flySky 20s linear infinite;
-        }
-        @keyframes flySky { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        
-        /* 캐릭터 크롭 및 기본 물리 엔진 */
-        .crew-character {
-            width: 120px; height: 125px; position: absolute; bottom: 40px;
-            background-image: url('https://images.squarespace-cdn.com/content/v1/6606a2007f59d5718dfbeec3/e4e7e6fc-5828-48b4-be71-cf70e0beae7a/image_d801aa.png');
-            background-size: 250px auto; background-repeat: no-repeat; transition: all 2.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        #crewLeft { left: 12%; background-position: -5px -2px; animation: floatingLeft 3s ease-in-out infinite; }
-        #crewRight { right: 12%; background-position: -125px -2px; animation: floatingRight 3.3s ease-in-out infinite; }
-        
-        @keyframes floatingLeft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        @keyframes floatingRight { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        
-        /* 📈 실시간 투표 연동 단계별 진화 클래스 */
-        .stage-2 #crewLeft { left: 34%; }
-        .stage-2 #crewRight { right: 34%; transform: scaleX(-1); }
-        .stage-3 #crewLeft { left: 43%; animation: highFiveFlight 1.2s ease-in-out infinite alternate; }
-        .stage-3 #crewRight { right: 43%; transform: scaleX(-1); animation: highFiveFlightRight 1.2s ease-in-out infinite alternate; }
-        
-        @keyframes highFiveFlight { 0% { transform: translateY(0) rotate(2deg); } 100% { transform: translateY(-12px) rotate(4deg); } }
-        @keyframes highFiveFlightRight { 0% { transform: scaleX(-1) translateY(-4px) rotate(-2deg); } 100% { transform: scaleX(-1) translateY(-16px) rotate(-4deg); } }
-        
-        .status-badge {
-            position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-            background: rgba(56, 189, 248, 0.12); border: 1px solid #38bdf8; padding: 8px 22px; border-radius: 20px;
-            font-size: 13px; font-weight: 700; color: #38bdf8; letter-spacing: 0.5px; z-index: 10; text-align: center; white-space: nowrap;
-        }
-
-        /* 🏆 1-6위 랭킹 리더보드 */
+        /* 🏆 1-6위 랭킹 리더보드 컨테이너 */
         .leaderboard-container { width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 16px; }
+        
         .rank-card {
-            background-color: #0b1528; border: 1px solid #1e293b; border-radius: 16px;
-            display: flex; align-items: center; justify-content: space-between; padding: 22px 30px; gap: 20px;
+            background-color: #0b1528; 
+            border: 1px solid #1e293b; 
+            border-radius: 16px;
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 22px 30px; 
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
         }
+        
+        /* 상위권 네온 라이팅 오라 무드 */
         .top-1 { border: 1px solid #f59e0b; box-shadow: inset 0 0 25px rgba(245, 158, 11, 0.1); }
         .top-2 { border: 1px solid #cbd5e1; box-shadow: inset 0 0 25px rgba(203, 213, 225, 0.1); }
         .top-3 { border: 1px solid #b45309; box-shadow: inset 0 0 25px rgba(180, 83, 9, 0.1); }
@@ -66,23 +45,69 @@
         .rank-num { font-family: 'Urbanist', sans-serif; font-size: clamp(26px, 4.5vw, 36px); font-weight: 700; min-width: 50px; text-align: center; color: #64748b; }
         .top-1 .rank-num { color: #f59e0b; } .top-2 .rank-num { color: #cbd5e1; } .top-3 .rank-num { color: #b45309; }
         
-        .info-zone { flex-grow: 1; padding: 0 10px; display: flex; flex-direction: column; gap: 12px; }
+        .info-zone { flex-grow: 1; padding: 0 10px; display: flex; flex-direction: column; gap: 12px; z-index: 2; }
         .team-name { font-size: clamp(16px, 2.8vw, 20px); font-weight: 700; color: #ffffff; }
         .bar-container { width: 100%; height: 20px; background-color: rgba(255, 255, 255, 0.04); border-radius: 10px; overflow: hidden; }
         .bar-fill { height: 100%; border-radius: 10px; width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); background: linear-gradient(90deg, #0284c7, #38bdf8); }
         
-        .vote-zone { text-align: right; min-width: 140px; display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
-        .vote-count-box { text-align: right; }
+        /* 오른쪽 인터랙션 존 */
+        .vote-zone { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 20px; z-index: 2; }
+        .vote-count-box { text-align: right; min-width: 90px; }
         .vote-count { font-family: 'Urbanist', sans-serif; font-size: clamp(22px, 3.2vw, 28px); font-weight: 700; color: #38bdf8; }
         .vote-label { font-family: 'Urbanist', sans-serif; font-size: 11px; color: #64748b; margin-top: 2px; letter-spacing: 0.5px; }
-        
+
         /* ❤️ 하트 투표 버튼 */
         .heart-btn {
-            font-size: 32px; color: #334155; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); background: none; border: none; outline: none; padding: 5px;
+            font-size: 32px; color: #334155; cursor: pointer; transition: all 0.2s ease; background: none; border: none; outline: none; padding: 5px;
         }
         .heart-btn:hover { color: #ef4444; transform: scale(1.2); }
 
-        /* 🔒 소속/사번 입력 인증 모달 팝업 */
+        /* ✈️ 2. 순위 카드 내부 전용 캐릭터 미니 스테이지 (1~3위 전용) */
+        .mini-animation-stage {
+            width: 140px;
+            height: 65px;
+            background: rgba(3, 8, 22, 0.4);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            display: none; /* 기본값은 숨김, 1~3위만 스크립트로 활성화 */
+        }
+        
+        /* 캐릭터 미니 물리 렌더러 */
+        .mini-crew {
+            width: 50px;
+            height: 52px;
+            position: absolute;
+            bottom: 4px;
+            background-image: url('https://images.squarespace-cdn.com/content/v1/6606a2007f59d5718dfbeec3/e4e7e6fc-5828-48b4-be71-cf70e0beae7a/image_d801aa.png');
+            background-size: 105px auto;
+            background-repeat: no-repeat;
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mini-ke { left: 4px; background-position: -2px -1px; animation: miniFloat 2.5s ease-in-out infinite; }
+        .mini-oz { right: 4px; background-position: -53px -1px; animation: miniFloat 2.8s ease-in-out infinite alternate; }
+
+        @keyframes miniFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* 📈 2. 득표수 스펙트럼 구간별 카드 내부 진화 로직 (1~3순위 카드 내부에서 작동) */
+        /* 2단계 (6~10표): 마주 봄 */
+        .stage-2 .mini-ke { left: 24px; }
+        .stage-2 .mini-oz { right: 24px; transform: scaleX(-1); }
+
+        /* 3단계 (11~15표 이상): 동반 어깨동무 비행 */
+        .stage-3 .mini-ke { left: 40px; animation: miniHighFive 0.8s ease-in-out infinite alternate; }
+        .stage-3 .mini-oz { right: 40px; transform: scaleX(-1); animation: miniHighFive 0.8s ease-in-out infinite alternate-reverse; }
+
+        @keyframes miniHighFive {
+            0% { transform: translateY(0) rotate(1deg); }
+            100% { transform: translateY(-6px) rotate(3deg); }
+        }
+
+        /* 🔒 사번 인증 모달 팝업 */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background-color: rgba(3, 8, 22, 0.9); backdrop-filter: blur(8px);
@@ -96,34 +121,28 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.6);
         }
         .modal-title { font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 24px; }
-        
-        /* 폼 입력 인풋 필드 */
         .form-group { text-align: left; margin-bottom: 18px; }
         .form-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 8px; font-weight: 500; }
         .form-select, .form-input {
             width: 100%; padding: 14px; background-color: #030816; border: 1px solid #1e293b;
-            border-radius: 10px; color: #ffffff; font-size: 14px; outline: none; transition: border-color 0.2s;
+            border-radius: 10px; color: #ffffff; font-size: 14px; outline: none;
         }
-        .form-select:focus, .form-input:focus { border-color: #38bdf8; }
-        
         .submit-btn {
             width: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); color: #030816;
-            border: none; border-radius: 10px; padding: 16px; font-size: 16px; font-weight: 700;
-            cursor: pointer; margin-top: 10px; transition: all 0.2s;
+            border: none; border-radius: 10px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px;
         }
-        .submit-btn:hover { background: #ffffff; transform: translateY(-1px); }
-        .close-modal-btn { position: absolute; top: 16px; right: 20px; font-size: 26px; color: #64748b; cursor: pointer; background: none; border: none; outline: none; }
+        .submit-btn:hover { background: #ffffff; }
+        .close-modal-btn { position: absolute; top: 16px; right: 20px; font-size: 26px; color: #64748b; cursor: pointer; background: none; border: none; }
         .error-msg { color: #f87171; font-size: 12px; margin-top: 8px; text-align: left; display: none; }
+        
+        .main-header { font-family: 'Urbanist', sans-serif; font-size: 26px; color: #38bdf8; margin-bottom: 5px; font-weight: 700; letter-spacing: 2px; }
+        .main-subtitle { font-size: 13px; color: #64748b; margin-bottom: 35px; }
     </style>
 </head>
 <body>
 
-    <div class="animation-stage" id="animationStage">
-        <div class="sky-bg"></div>
-        <div class="status-badge" id="statusBadge">데이터 로드 중...</div>
-        <div class="crew-character" id="crewLeft"></div>
-        <div class="crew-character" id="crewRight"></div>
-    </div>
+    <div class="main-header">PMI COMBINED LEADERBOARD</div>
+    <div class="main-subtitle">실시간 양사 통합 무인 랭킹 전광판 (A~F)</div>
 
     <div class="leaderboard-container" id="leaderboard"></div>
 
@@ -151,36 +170,20 @@
     </div>
 
     <script>
-        // 🚨 로컬 브라우저 DB(LocalStorage)를 사용하여 캐시 딜레이 없는 100% 즉시 반영 시스템 구축
+        // 브라우저 로컬 저장소 캐시 제로 엔진 가동
         let serverData = JSON.parse(localStorage.getItem('pmi_votes')) || [
             { name: "출품작 A", votes: 0 }, { name: "출품작 B", votes: 0 },
             { name: "출품작 C", votes: 0 }, { name: "출품작 D", votes: 0 },
             { name: "출품작 E", votes: 0 }, { name: "출품작 F", votes: 0 }
         ];
 
-        let targetItemName = null; // 어떤 작품을 클릭했는지 임시 저장용
+        let targetItemName = null;
 
         function updateLeaderboard() {
-            // 득표수 기준 내림차순 자동 정렬
+            // 득표수 기준 자동 내림차순 정렬
             serverData.sort((a, b) => b.votes - a.votes);
             const totalVotes = serverData.reduce((sum, item) => sum + item.votes, 0);
 
-            // 🎯 실시간 애니메이션 가시성 극대화 엔진
-            const stage = document.getElementById("animationStage");
-            const badge = document.getElementById("statusBadge");
-
-            if (totalVotes >= 50) { // 최종 목적지 (예시: 50표 이상)
-                stage.className = "animation-stage stage-3";
-                badge.innerText = `최종 단계: 즐거운 동반 비행 성공! 🥳 (누적 ${totalVotes}표)`;
-            } else if (totalVotes >= 15) { // 2단계 목적지 (예시: 15표 이상)
-                stage.className = "animation-stage stage-2";
-                badge.innerText = `2단계: 마주보며 교감 시작 🤝 (누적 ${totalVotes}표)`;
-            } else { 
-                stage.className = "animation-stage";
-                badge.innerText = `1단계: 서먹한 상태 각자 비행 중 (누적 ${totalVotes}표)`;
-            }
-
-            // 리더보드 동적 드로잉
             const container = document.getElementById("leaderboard");
             container.innerHTML = "";
 
@@ -189,6 +192,29 @@
                 const percentage = totalVotes === 0 ? 0 : Math.round((item.votes / totalVotes) * 100);
                 
                 let rankClass = rank === 1 ? "top-1" : rank === 2 ? "top-2" : rank === 3 ? "top-3" : "";
+
+                // 🎯 2. [기획 핵심]: 1~3순위 카드 내부에 진화형 미니 스테이지 생성 및 등급 분기 연출
+                let animationStageHtml = "";
+                let animationStateClass = "";
+
+                if (rank <= 3) {
+                    // 득표수 구간별 수치 동적 매핑 제어
+                    if (item.votes >= 11) {
+                        animationStateClass = "stage-3"; // 11~15표 이상: 3단계
+                    } else if (item.votes >= 6) {
+                        animationStateClass = "stage-2"; // 6~10표: 2단계
+                    } else {
+                        animationStateClass = "stage-1"; // 5표 이하: 1단계
+                    }
+
+                    // 순위권 카드 전용 미니 비행장 마크업 주입
+                    animationStageHtml = `
+                        <div class="mini-animation-stage ${animationStateClass}" style="display: block;">
+                            <div class="mini-crew mini-ke"></div>
+                            <div class="mini-crew mini-oz"></div>
+                        </div>
+                    `;
+                }
 
                 const card = document.createElement("div");
                 card.className = `rank-card ${rankClass}`;
@@ -199,6 +225,7 @@
                         <div class="bar-container"><div class="bar-fill" style="width: ${percentage}%;"></div></div>
                     </div>
                     <div class="vote-zone">
+                        ${animationStageHtml}
                         <div class="vote-count-box">
                             <div class="vote-count">${item.votes.toLocaleString()}</div>
                             <div class="vote-label">VOTES (${percentage}%)</div>
@@ -209,11 +236,9 @@
                 container.appendChild(card);
             });
             
-            // 데이터 로컬 저장 유지
             localStorage.setItem('pmi_votes', JSON.stringify(serverData));
         }
 
-        // ❤️ 하트 클릭 시 인증 모달 실행
         function clickHeart(itemName) {
             targetItemName = itemName;
             document.getElementById("modalTitle").innerText = `[${itemName}] 투표 인증`;
@@ -222,33 +247,26 @@
             document.getElementById("empIdInput").value = "";
         }
 
-        function closeModal() {
-            document.getElementById("authModal").classList.remove("active");
-        }
+        function closeModal() { document.getElementById("authModal").classList.remove("active"); }
 
-        // 🔒 소속/사번 정밀 필터링 및 투표 확정 엔진
         function processVote() {
             const company = document.getElementById("companySelect").value;
             const empId = document.getElementById("empIdInput").value.trim();
             const errorElement = document.getElementById("errorMsg");
 
-            // 🔍 실무 사번 필터링 정규식 구현
-            // 규칙: 숫자로만 이루어져 있고 6자리 이상 10자리 이하인 경우만 통과 (양사 사번 스펙 통합 방어)
             const empIdRegex = /^[0-9]{6,10}$/;
-
             if (!empIdRegex.test(empId)) {
                 errorElement.innerText = "유효한 사번 형식이 아닙니다. (6~10자리 숫자 입력)";
                 errorElement.style.display = "block";
                 return;
             }
 
-            // 필터링 통과 시 투표수 즉시 증가 처리
             const targetItem = serverData.find(item => item.name === targetItemName);
             if (targetItem) {
                 targetItem.votes++;
                 updateLeaderboard();
                 closeModal();
-                alert(`인증 성공! [${targetItemName}]에 소중한 한 표가 즉시 반영되었습니다.`);
+                alert(`인증 성공! [${targetItemName}]의 득표 및 승무원 비행 상태가 실시간으로 업데이트되었습니다.`);
             }
         }
 
