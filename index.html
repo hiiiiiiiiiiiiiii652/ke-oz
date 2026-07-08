@@ -3,221 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REALTIME COMBINED LEADERBOARD</title>
+    <title>Growing Together</title>
     <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
-        /* 🌌 깊이감 있는 우주 밤하늘 다크 블루 배경 */
+        /* ☀️ 1. 배경을 밝고 화사한 그라데이션으로 변경 */
         body {
-            background: radial-gradient(circle at 50% 30%, #0c1a30 0%, #030816 80%);
-            color: #ffffff; 
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            color: #1e293b; 
             font-family: 'Noto Sans KR', sans-serif;
             padding: 40px 20px; 
             display: flex; 
             flex-direction: column; 
             align-items: center; 
-            min-height: 100vh; 
-            overflow-x: hidden;
+            min-height: 100vh;
         }
 
-        .main-header { font-family: 'Urbanist', sans-serif; font-size: 28px; color: #38bdf8; margin-bottom: 6px; font-weight: 700; letter-spacing: 2px; text-shadow: 0 0 15px rgba(56,189,248,0.3); }
-        .main-subtitle { font-size: 13px; color: #64748b; margin-bottom: 40px; }
+        /* 🏷️ 2. 제목 변경 및 밝은 배경에 어울리는 스타일 적용 */
+        .main-header { 
+            font-family: 'Urbanist', sans-serif; 
+            font-size: 36px; 
+            color: #0f172a; 
+            margin-bottom: 6px; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+        }
+        .main-subtitle { 
+            font-size: 14px; 
+            color: #475569; 
+            margin-bottom: 40px; 
+            font-weight: 500;
+        }
 
-        /* 🏆 1-6위 랭킹 리더보드 컨테이너 */
-        .leaderboard-container { width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 16px; }
+        /* 📊 3. 랭킹 및 투표 카드 레이아웃 스타일 가시성 개선 */
+        .leaderboard-container { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 14px; }
         
         .rank-card {
-            background: rgba(11, 21, 40, 0.6);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(30, 41, 59, 0.7); 
+            background: #ffffff;
+            border: 1px solid #e2e8f0; 
             border-radius: 16px;
             display: flex; 
             align-items: center; 
             justify-content: space-between; 
-            padding: 22px 30px; 
+            padding: 20px 28px; 
             gap: 20px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease;
+        }
+        .rank-card:hover {
+            transform: translateY(-2px);
         }
         
-        /* 1~3순위 라이팅 서포트 오라 */
-        .top-1 { border: 1px solid rgba(245, 158, 11, 0.5); box-shadow: 0 0 20px rgba(245, 158, 11, 0.15); }
-        .top-2 { border: 1px solid rgba(203, 213, 225, 0.5); box-shadow: 0 0 20px rgba(203, 213, 225, 0.15); }
-        .top-3 { border: 1px solid rgba(180, 83, 9, 0.5); box-shadow: 0 0 20px rgba(180, 83, 9, 0.15); }
+        /* 상위 랭킹 테두리 강조 효과 (밝은 톤) */
+        .top-1 { border-left: 6px solid #eab308; }
+        .top-2 { border-left: 6px solid #94a3b8; }
+        .top-3 { border-left: 6px solid #b45309; }
         
-        .rank-num { font-family: 'Urbanist', sans-serif; font-size: clamp(26px, 4.5vw, 36px); font-weight: 700; min-width: 50px; text-align: center; color: #475569; }
-        .top-1 .rank-num { color: #f59e0b; } .top-2 .rank-num { color: #cbd5e1; } .top-3 .rank-num { color: #b45309; }
+        .rank-num { font-family: 'Urbanist', sans-serif; font-size: 28px; font-weight: 700; min-width: 40px; text-align: center; color: #64748b; }
+        .top-1 .rank-num { color: #ca8a04; } 
+        .top-2 .rank-num { color: #475569; } 
+        .top-3 .rank-num { color: #b45309; }
         
-        .info-zone { flex-grow: 1; padding: 0 10px; display: flex; flex-direction: column; gap: 12px; }
-        .team-name { font-size: clamp(16px, 2.8vw, 20px); font-weight: 700; color: #ffffff; }
-        .bar-container { width: 100%; height: 20px; background-color: rgba(255, 255, 255, 0.03); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
-        .bar-fill { height: 100%; border-radius: 10px; width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); background: linear-gradient(90deg, #0284c7, #38bdf8); }
+        .info-zone { flex-grow: 1; display: flex; flex-direction: column; gap: 8px; }
+        .team-name { font-size: 18px; font-weight: 700; color: #0f172a; }
         
-        /* 우측 인터랙션 핸들러 존 */
-        .vote-zone { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 25px; }
-        .vote-count-box { text-align: right; min-width: 90px; }
-        .vote-count { font-family: 'Urbanist', sans-serif; font-size: clamp(22px, 3.2vw, 28px); font-weight: 700; color: #38bdf8; }
-        .vote-label { font-family: 'Urbanist', sans-serif; font-size: 11px; color: #64748b; margin-top: 2px; letter-spacing: 0.5px; }
-
-        /* ❤️ 하트 투표 버튼 */
-        .heart-btn { font-size: 32px; color: #334155; cursor: pointer; transition: all 0.2s ease; background: none; border: none; outline: none; padding: 5px; }
-        .heart-btn:hover { color: #ef4444; transform: scale(1.2); }
-
-        /* ✈️ 1~3순위 카드 내부 우측 전광판 미니 비행장 */
-        .mini-animation-stage {
-            width: 150px;
-            height: 70px;
-            background: rgba(3, 8, 22, 0.8);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            border-radius: 12px;
-            position: relative;
-            overflow: hidden;
-            display: none; /* 스크립트 기반으로 1~3순위 카드 옆에만 활성화 */
-        }
+        /* 게이지 바 스타일 최적화 */
+        .bar-container { width: 100%; height: 12px; background-color: #f1f5f9; border-radius: 6px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 6px; width: 0%; transition: width 0.8s ease-out; background: linear-gradient(90deg, #0284c7, #38bdf8); }
         
-        /* 깨짐 없는 단일 크롭 캐릭터 렌더러 */
-        .mini-crew {
-            width: 55px;
-            height: 55px;
-            position: absolute;
-            bottom: 5px;
-            /* 🔗 깨짐 없는 카카오 오픈 CDN 주소로 완벽 고정패치 */
-            background-image: url('https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FbcoFWh%2FbtsLIuC6yRz%2F7vKrkfBkv7G7C3N8wIKUwk%2Fimg.png');
-            background-size: 115px auto;
-            background-repeat: no-repeat;
-            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        /* 1단계 (5표 이하) : 양쪽 끝 배치 상태 (각자 혼자 비행하는 모습) */
-        .mini-ke { left: 4px; background-position: -2px -1px; animation: miniFloat 2.5s ease-in-out infinite; }
-        .mini-oz { right: 4px; background-position: -58px -1px; animation: miniFloat 2.8s ease-in-out infinite alternate; }
+        .vote-zone { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+        .vote-count-box { text-align: right; min-width: 80px; }
+        .vote-count { font-family: 'Urbanist', sans-serif; font-size: 24px; font-weight: 700; color: #0284c7; }
+        .vote-label { font-family: 'Urbanist', sans-serif; font-size: 11px; color: #64748b; margin-top: 1px; }
 
-        @keyframes miniFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
+        .heart-btn { font-size: 28px; color: #cbd5e1; cursor: pointer; transition: all 0.2s ease; background: none; border: none; outline: none; }
+        .heart-btn:hover { color: #ef4444; transform: scale(1.15); }
 
-        /* 2단계 (6~10표) : 서로 마주 보거나 손을 흔드는 모습 */
-        .stage-2 .mini-ke { left: 25px; }
-        .stage-2 .mini-oz { right: 25px; transform: scaleX(-1); }
-
-        /* 3단계 (11표 이상) : 함께 하이파이브를 하거나 어깨동무를 하며 비행하는 모습 */
-        .stage-3 .mini-ke { left: 45px; animation: miniHighFive 0.8s ease-in-out infinite alternate; }
-        .stage-3 .mini-oz { right: 45px; transform: scaleX(-1); animation: miniHighFive 0.8s ease-in-out infinite alternate-reverse; }
-
-        @keyframes miniHighFive {
-            0% { transform: translateY(0) rotate(1deg); }
-            100% { transform: translateY(-7px) rotate(4deg); }
-        }
-
-        /* 🔒 사번 인증 모달 팝업 */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(3, 8, 22, 0.9); backdrop-filter: blur(8px);
-            display: flex; align-items: center; justify-content: center; z-index: 9999;
-            opacity: 0; visibility: hidden; transition: all 0.3s ease;
-        }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-content {
-            background-color: #0b1528; border: 1px solid #1e293b; border-radius: 20px;
-            padding: 40px; width: 90%; max-width: 440px; text-align: center; position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-        }
-        .modal-title { font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 24px; }
-        .form-group { text-align: left; margin-bottom: 18px; }
-        .form-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 8px; font-weight: 500; }
-        .form-select, .form-input {
-            width: 100%; padding: 14px; background-color: #030816; border: 1px solid #1e293b;
-            border-radius: 10px; color: #ffffff; font-size: 14px; outline: none;
-        }
-        .submit-btn {
-            width: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); color: #030816;
-            border: none; border-radius: 10px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px;
-        }
-        .submit-btn:hover { background: #ffffff; }
-        .close-modal-btn { position: absolute; top: 16px; right: 20px; font-size: 26px; color: #64748b; cursor: pointer; background: none; border: none; }
-        .error-msg { color: #f87171; font-size: 12px; margin-top: 8px; text-align: left; display: none; }
+        /* 상태메시지 스타일 (집계중, 오류 등) */
+        .status-message { font-size: 16px; color: #0284c7; font-weight: 700; margin-top: 20px; }
     </style>
 </head>
 <body>
 
-    <div class="main-header">PMI COMBINED LEADERBOARD</div>
-    <div class="main-subtitle">실시간 양사 통합 무인 랭킹 전광판 (A~F)</div>
+    <div class="main-header">Growing Together</div>
+    <div class="main-subtitle">실시간 통합 투업 랭킹 대시보드 (A~F)</div>
 
-    <div class="leaderboard-container" id="leaderboard"></div>
-
-    <div class="modal-overlay" id="authModal">
-        <div class="modal-content">
-            <button class="close-modal-btn" onclick="closeModal()">&times;</button>
-            <div class="modal-title" id="modalTitle">출품작 투표 인증</div>
-            
-            <div class="form-group">
-                <label>소속 항공사 선택</label>
-                <select class="form-select" id="companySelect">
-                    <option value="KE">대한항공 (Korean Air)</option>
-                    <option value="OZ">아시아나항공 (Asiana Airlines)</option>
-                </select>
-            </div>
-            
-            <div class="form-group">
-                <label>사번 입력 (사내 인증 필터링용)</label>
-                <input type="text" class="form-input" id="empIdInput" placeholder="사번을 입력하세요" maxlength="12">
-                <div class="error-msg" id="errorMsg">올바른 사번 형식이 아닙니다.</div>
-            </div>
-            
-            <button class="submit-btn" onclick="processVote()">인증 및 투표 완료</button>
-        </div>
+    <div class="leaderboard-container" id="leaderboard">
+        <div class="status-message" id="statusMessage">실시간 투표 현황 집계 중...</div>
     </div>
 
     <script>
-        let serverData = JSON.parse(localStorage.getItem('pmi_votes')) || [
-            { name: "출품작 A", votes: 0 }, { name: "출품작 B", votes: 0 },
-            { name: "출품작 C", votes: 0 }, { name: "출품작 D", votes: 0 },
-            { name: "출품작 E", votes: 0 }, { name: "출품작 F", votes: 0 }
-        ];
+        // 🔗 구글 스프레드시트 웹 앱 URL (구글 앱스 스크립트 배포 주소로 대체하세요)
+        const SCRIPT_URL = "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec"; 
 
-        let targetItemName = null;
-
-        function updateLeaderboard() {
-            serverData.sort((a, b) => b.votes - a.votes);
-            const totalVotes = serverData.reduce((sum, item) => sum + item.votes, 0);
-
+        async function fetchVotes() {
             const container = document.getElementById("leaderboard");
-            container.innerHTML = "";
+            const statusMsg = document.getElementById("statusMessage");
 
-            serverData.forEach((item, index) => {
-                const rank = index + 1;
-                const percentage = totalVotes === 0 ? 0 : Math.round((item.votes / totalVotes) * 100);
+            try {
+                const response = await fetch(SCRIPT_URL);
+                if (!response.ok) throw new Error('네트워크 응답 불량');
                 
-                let rankClass = rank === 1 ? "top-1" : rank === 2 ? "top-2" : rank === 3 ? "top-3" : "";
+                const serverData = await response.json();
+                
+                // 표 개수 기준으로 내림차순 정렬
+                serverData.sort((a, b) => b.votes - a.votes);
+                const totalVotes = serverData.reduce((sum, item) => sum + item.votes, 0);
 
-                // 🎯 [핵심 인터랙션]: 1~3순위 카드 내부 우측에 비행장 애니메이션 분기 주입
-                let animationStageHtml = "";
-                let animationStateClass = "";
+                container.innerHTML = ""; // 기존 내용 초기화
 
-                if (rank <= 3) {
-                    // 기획하신 정확한 득표 구간 규칙 매핑
-                    if (item.votes >= 11) {
-                        animationStateClass = "stage-3"; // 11표 이상 : 최종 3단계 (어깨동무 비행)
-                    } else if (item.votes >= 6) {
-                        animationStateClass = "stage-2"; // 6~10표 : 2단계 (마주 봄)
-                    } else {
-                        animationStateClass = "stage-1"; // 5표 이하 : 1단계 (각자 비행)
-                    }
+                serverData.forEach((item, index) => {
+                    const rank = index + 1;
+                    const percentage = totalVotes === 0 ? 0 : Math.round((item.votes / totalVotes) * 100);
+                    
+                    let rankClass = rank === 1 ? "top-1" : rank === 2 ? "top-2" : rank === 3 ? "top-3" : "";
 
-                    animationStageHtml = `
-                        <div class="mini-animation-stage ${animationStateClass}" style="display: block;">
-                            <div class="mini-crew mini-ke"></div>
-                            <div class="mini-crew mini-oz"></div>
+                    const card = document.createElement("div");
+                    card.className = `rank-card ${rankClass}`;
+                    card.innerHTML = `
+                        <div class="rank-num">${rank}</div>
+                        <div class="info-zone">
+                            <div class="team-name">${item.name}</div>
+                            <div class="bar-container"><div class="bar-fill" style="width: ${percentage}%;"></div></div>
+                        </div>
+                        <div class="vote-zone">
+                            <div class="vote-count-box">
+                                <div class="vote-count">${item.votes.toLocaleString()}</div>
+                                <div class="vote-label">VOTES (${percentage}%)</div>
+                            </div>
+                            <button class="heart-btn" onclick="alert('${item.name}에 투표하셨습니다! (사내 설문지 혹은 투표 툴로 연동 가능)')">❤️</button>
                         </div>
                     `;
-                }
+                    container.appendChild(card);
+                });
 
-                const card = document.createElement("div");
-                card.className = `rank-card ${rankClass}`;
-                card.innerHTML = `
-                    <div class="rank-num">${rank}</div>
-                    <div class="info-zone">
-                        <div class="team-
+            } catch (error) {
+                console.error("데이터 로딩 오류:", error);
+                statusMsg.innerText = "투표 데이터를 불러오는 중 오류가 발생했습니다. 잠시 후 새로고침 해 주세요.";
+                statusMsg.style.color = "#ef4444";
+            }
+        }
+
+        // 페이지 로드 시 구글 시트 데이터 수신 실행 및 10초마다 실시간 갱신
+        fetchVotes();
+        setInterval(fetchVotes, 10000);
+    </script>
+</body>
+</html>
