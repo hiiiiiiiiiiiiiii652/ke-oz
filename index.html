@@ -2,152 +2,58 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Growing Together</title>
-    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+    <title>2026 객실 커뮤니케이션 어워즈 - 투표</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        /* ☀️ 1. 배경을 밝고 화사한 그라데이션으로 변경 */
-        body {
-            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
-            color: #1e293b; 
-            font-family: 'Noto Sans KR', sans-serif;
-            padding: 40px 20px; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            min-height: 100vh;
-        }
-
-        /* 🏷️ 2. 제목 변경 및 밝은 배경에 어울리는 스타일 적용 */
-        .main-header { 
-            font-family: 'Urbanist', sans-serif; 
-            font-size: 36px; 
-            color: #0f172a; 
-            margin-bottom: 6px; 
-            font-weight: 700; 
-            letter-spacing: 1px;
-        }
-        .main-subtitle { 
-            font-size: 14px; 
-            color: #475569; 
-            margin-bottom: 40px; 
-            font-weight: 500;
-        }
-
-        /* 📊 3. 랭킹 및 투표 카드 레이아웃 스타일 가시성 개선 */
-        .leaderboard-container { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 14px; }
-        
-        .rank-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0; 
-            border-radius: 16px;
-            display: flex; 
-            align-items: center; 
-            justify-content: space-between; 
-            padding: 20px 28px; 
-            gap: 20px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            transition: transform 0.2s ease;
-        }
-        .rank-card:hover {
-            transform: translateY(-2px);
-        }
-        
-        /* 상위 랭킹 테두리 강조 효과 (밝은 톤) */
-        .top-1 { border-left: 6px solid #eab308; }
-        .top-2 { border-left: 6px solid #94a3b8; }
-        .top-3 { border-left: 6px solid #b45309; }
-        
-        .rank-num { font-family: 'Urbanist', sans-serif; font-size: 28px; font-weight: 700; min-width: 40px; text-align: center; color: #64748b; }
-        .top-1 .rank-num { color: #ca8a04; } 
-        .top-2 .rank-num { color: #475569; } 
-        .top-3 .rank-num { color: #b45309; }
-        
-        .info-zone { flex-grow: 1; display: flex; flex-direction: column; gap: 8px; }
-        .team-name { font-size: 18px; font-weight: 700; color: #0f172a; }
-        
-        /* 게이지 바 스타일 최적화 */
-        .bar-container { width: 100%; height: 12px; background-color: #f1f5f9; border-radius: 6px; overflow: hidden; }
-        .bar-fill { height: 100%; border-radius: 6px; width: 0%; transition: width 0.8s ease-out; background: linear-gradient(90deg, #0284c7, #38bdf8); }
-        
-        .vote-zone { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
-        .vote-count-box { text-align: right; min-width: 80px; }
-        .vote-count { font-family: 'Urbanist', sans-serif; font-size: 24px; font-weight: 700; color: #0284c7; }
-        .vote-label { font-family: 'Urbanist', sans-serif; font-size: 11px; color: #64748b; margin-top: 1px; }
-
-        .heart-btn { font-size: 28px; color: #cbd5e1; cursor: pointer; transition: all 0.2s ease; background: none; border: none; outline: none; }
-        .heart-btn:hover { color: #ef4444; transform: scale(1.15); }
-
-        /* 상태메시지 스타일 (집계중, 오류 등) */
-        .status-message { font-size: 16px; color: #0284c7; font-weight: 700; margin-top: 20px; }
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; background-color: #f0f4f8; }
+        .card { background: white; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .character { font-size: 100px; margin: 20px; transition: transform 0.5s; }
+        .vote-btn { background: #007bff; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 50px; cursor: pointer; }
+        #heart { font-size: 24px; color: red; opacity: 0; }
+        .pop { animation: pop 0.5s ease-out; }
+        @keyframes pop { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
     </style>
 </head>
 <body>
 
-    <div class="main-header">Growing Together</div>
-    <div class="main-subtitle">실시간 통합 투업 랭킹 대시보드 (A~F)</div>
+<div class="card">
+    <h1>Growing Together</h1>
+    <div id="character" class="character">✈️ 👨‍✈️ 👩‍✈️</div>
+    <p id="status">현재 투표수: <span id="count">0</span></p>
+    <button class="vote-btn" onclick="vote()">투표하기!</button>
+    <div id="heart">❤️</div>
+</div>
 
-    <div class="leaderboard-container" id="leaderboard">
-        <div class="status-message" id="statusMessage">실시간 투표 현황 집계 중...</div>
-    </div>
-
-    <script>
-        // 🔗 구글 스프레드시트 웹 앱 URL (구글 앱스 스크립트 배포 주소로 대체하세요)
-        const SCRIPT_URL = "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec"; 
-
-        async function fetchVotes() {
-            const container = document.getElementById("leaderboard");
-            const statusMsg = document.getElementById("statusMessage");
-
-            try {
-                const response = await fetch(SCRIPT_URL);
-                if (!response.ok) throw new Error('네트워크 응답 불량');
-                
-                const serverData = await response.json();
-                
-                // 표 개수 기준으로 내림차순 정렬
-                serverData.sort((a, b) => b.votes - a.votes);
-                const totalVotes = serverData.reduce((sum, item) => sum + item.votes, 0);
-
-                container.innerHTML = ""; // 기존 내용 초기화
-
-                serverData.forEach((item, index) => {
-                    const rank = index + 1;
-                    const percentage = totalVotes === 0 ? 0 : Math.round((item.votes / totalVotes) * 100);
-                    
-                    let rankClass = rank === 1 ? "top-1" : rank === 2 ? "top-2" : rank === 3 ? "top-3" : "";
-
-                    const card = document.createElement("div");
-                    card.className = `rank-card ${rankClass}`;
-                    card.innerHTML = `
-                        <div class="rank-num">${rank}</div>
-                        <div class="info-zone">
-                            <div class="team-name">${item.name}</div>
-                            <div class="bar-container"><div class="bar-fill" style="width: ${percentage}%;"></div></div>
-                        </div>
-                        <div class="vote-zone">
-                            <div class="vote-count-box">
-                                <div class="vote-count">${item.votes.toLocaleString()}</div>
-                                <div class="vote-label">VOTES (${percentage}%)</div>
-                            </div>
-                            <button class="heart-btn" onclick="alert('${item.name}에 투표하셨습니다! (사내 설문지 혹은 투표 툴로 연동 가능)')">❤️</button>
-                        </div>
-                    `;
-                    container.appendChild(card);
-                });
-
-            } catch (error) {
-                console.error("데이터 로딩 오류:", error);
-                statusMsg.innerText = "투표 데이터를 불러오는 중 오류가 발생했습니다. 잠시 후 새로고침 해 주세요.";
-                statusMsg.style.color = "#ef4444";
-            }
+<script>
+    let votes = parseInt(localStorage.getItem('voteCount')) || 0;
+    
+    function updateView() {
+        document.getElementById('count').innerText = votes;
+        const char = document.getElementById('character');
+        
+        // 캐릭터 진화 로직
+        if (votes < 5) {
+            char.innerText = "✈️ 👨‍✈️ ... 👩‍✈️"; // 1단계: 서먹함
+        } else if (votes < 15) {
+            char.innerText = "👀 👨‍✈️ 👋 👩‍✈️"; // 2단계: 교감
+        } else {
+            char.innerText = "🤗 👨‍✈️🤝👩‍✈️ 🤗"; // 3단계: 즐거운 비행
         }
+    }
 
-        // 페이지 로드 시 구글 시트 데이터 수신 실행 및 10초마다 실시간 갱신
-        fetchVotes();
-        setInterval(fetchVotes, 10000);
-    </script>
+    function vote() {
+        votes++;
+        localStorage.setItem('voteCount', votes);
+        
+        // 하트 팝 애니메이션
+        const heart = document.getElementById('heart');
+        heart.classList.remove('pop');
+        void heart.offsetWidth; // 트리거
+        heart.classList.add('pop');
+        
+        updateView();
+    }
+
+    updateView(); // 초기화
+</script>
 </body>
 </html>
